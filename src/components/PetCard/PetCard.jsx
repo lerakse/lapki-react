@@ -36,7 +36,7 @@ function PetCard({ id, name, description, photo, urgent = false }) {
       </Box>
 
       <CardContent sx={{ flexGrow: 1 }}>
-        <Typography variant="h3" component="h3" gutterBottom>
+        <Typography variant="h3" component="h2" gutterBottom>
           {name}
         </Typography>
         <Typography variant="body2" color="text.secondary">
@@ -45,7 +45,7 @@ function PetCard({ id, name, description, photo, urgent = false }) {
       </CardContent>
 
       <CardActions sx={{ px: 2, pb: 2 }}>
-        <Button component={Link} href={`/pets/${id}`} variant="outlined" color="inherit" fullWidth>
+        <Button component={Link} href={`/pets/${id}`} aria-label={`Смотреть анкету: ${name}`} variant="outlined" color="inherit" fullWidth>
           Смотреть анкету
         </Button>
       </CardActions>

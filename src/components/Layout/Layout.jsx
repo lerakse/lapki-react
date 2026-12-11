@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react';
 import PropTypes from 'prop-types';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
@@ -28,11 +29,27 @@ function getSection(pathname) {
 }
 
 function Layout({ children }) {
-  const { pathname } = useRouter();
+  const { pathname, asPath } = useRouter();
+  const mainRef = useRef(null);
+  const previousPath = useRef(asPath);
+
+  useEffect(() => {
+    if (previousPath.current !== asPath) {
+      mainRef.current?.focus();
+      previousPath.current = asPath;
+    }
+  }, [asPath]);
   const section = getSection(pathname);
 
   return (
     <>
+      <Box
+        component="a"
+        href="#main-content"
+        sx={{ position: 'fixed', top: 8, left: 8, zIndex: (theme) => theme.zIndex.tooltip + 1, p: 2, bgcolor: 'background.paper', color: 'text.primary', transform: 'translateY(-200%)', '&:focus': { transform: 'translateY(0)' } }}
+      >
+        Перейти к содержимому
+      </Box>
       <AppBar
         position="sticky"
         color="inherit"
@@ -45,7 +62,7 @@ function Layout({ children }) {
               <Box component="img" src="/logo.svg" alt="Лапки" sx={{ height: 40 }} />
             </Box>
             <Typography variant="h6" component="span" sx={{ fontWeight: 700, display: { xs: 'none', sm: 'block' } }}>
-              ЛР9 Кудрявская
+              ЛР10 Кудрявская
             </Typography>
             <NavTabs items={NAV_ITEMS} value={section} />
             <Box sx={{ flexGrow: 1 }} />
@@ -54,7 +71,7 @@ function Layout({ children }) {
         </Container>
       </AppBar>
 
-      <Container component="main" maxWidth="lg" sx={{ pt: { xs: 3, md: 5 }, pb: { xs: 12, md: 6 } }}>
+      <Container ref={mainRef} id="main-content" tabIndex={-1} component="main" maxWidth="lg" sx={{ pt: { xs: 3, md: 5 }, pb: { xs: 12, md: 6 } }}>
         {children}
       </Container>
 

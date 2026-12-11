@@ -17,7 +17,7 @@ const mono = `${jetbrainsMono.style.fontFamily}, ui-monospace, monospace`;
 
 const theme = createTheme({
   palette: {
-    primary: { main: '#9DE97B', dark: '#66c24a', contrastText: '#14151A' },
+    primary: { main: '#9DE97B', dark: '#326b24', contrastText: '#14151A' },
     secondary: { main: '#7bc4e9', contrastText: '#14151A' },
     warning: { main: '#eee876', contrastText: '#14151A' },
     error: { main: '#da3f26' },
@@ -35,6 +35,14 @@ const theme = createTheme({
     caption: { fontFamily: mono },
   },
   components: {
+    MuiCssBaseline: {
+      styleOverrides: {
+        ':where(a, button, input, textarea, select, [tabindex]):focus-visible, .MuiButtonBase-root.Mui-focusVisible': {
+          outline: '3px solid #234f19',
+          outlineOffset: '3px',
+        },
+      },
+    },
     MuiButton: { defaultProps: { disableElevation: true } },
     MuiCard: { defaultProps: { variant: 'outlined' }, styleOverrides: { root: { borderRadius: 16 } } },
     MuiChip: { styleOverrides: { label: { fontFamily: mono } } },
