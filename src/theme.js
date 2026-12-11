@@ -20,7 +20,7 @@ const theme = createTheme({
     primary: { main: '#9DE97B', dark: '#326b24', contrastText: '#14151A' },
     secondary: { main: '#7bc4e9', contrastText: '#14151A' },
     warning: { main: '#eee876', contrastText: '#14151A' },
-    error: { main: '#da3f26' },
+    error: { main: '#b52e1a' },
     background: { default: '#fcfbf4', paper: '#ffffff' },
     text: { primary: '#14151A', secondary: '#5B5E66' },
     divider: '#e7e3d3',

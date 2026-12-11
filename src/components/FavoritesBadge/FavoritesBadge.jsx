@@ -7,7 +7,7 @@ function FavoritesBadge() {
   const count = useSelector(selectFavoritesCount);
 
   return (
-    <Badge badgeContent={count} color="primary" showZero aria-label={`В избранном: ${count}`}>
+    <Badge role="status" aria-live="polite" aria-atomic="true" badgeContent={count} color="primary" showZero aria-label={`В избранном: ${count}`}>
       <FavoriteIcon color="error" />
     </Badge>
   );
