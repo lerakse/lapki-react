@@ -30,6 +30,4 @@ npm run lint
 
 `current.json` позволяет повторить аудит, сохранив исходные результаты. Можно задать `BASE_URL`. Форма в состоянии ошибок дополнительно проверяется в `e2e/accessibility.spec.js`.
 
-Отчёт в DOCX и PDF: `docs/lab10/`.
-
 Критерии: [W3C WCAG 2.2 Quick Reference](https://www.w3.org/WAI/WCAG22/quickref/).
