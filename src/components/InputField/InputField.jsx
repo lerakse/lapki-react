@@ -1,10 +1,11 @@
-import { useState } from 'react';
+import { useId, useState } from 'react';
 import PropTypes from 'prop-types';
 import TextField from '@mui/material/TextField';
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 function InputField({ label, type = 'text', placeholder = '', required = false, onChange }) {
+  const id = useId();
   const [value, setValue] = useState('');
   const [touched, setTouched] = useState(false);
 
@@ -21,6 +22,7 @@ function InputField({ label, type = 'text', placeholder = '', required = false, 
 
   return (
     <TextField
+      id={id}
       label={label}
       type={type}
       placeholder={placeholder}

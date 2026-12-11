@@ -8,10 +8,10 @@ jest.mock('@/lib/api', () => ({
 }));
 
 async function fillForm(user) {
-  await user.type(screen.getByLabelText('Кличка'), 'Пушок');
+  await user.type(screen.getByLabelText(/^Кличка/), 'Пушок');
   await user.selectOptions(screen.getByLabelText('Вид'), 'dog');
-  await user.type(screen.getByLabelText('Возраст'), '2');
-  await user.type(screen.getByLabelText('Описание'), 'Щенок, 2 года. Весёлый и добрый.');
+  await user.type(screen.getByLabelText(/^Возраст/), '2');
+  await user.type(screen.getByLabelText(/^Описание/), 'Щенок, 2 года. Весёлый и добрый.');
 }
 
 describe('AddPetForm', () => {
@@ -33,8 +33,8 @@ describe('AddPetForm', () => {
       age: 2,
       description: 'Щенок, 2 года. Весёлый и добрый.',
     });
-    expect(await screen.findByRole('alert')).toHaveTextContent('Анкета питомца «Пушок» добавлена');
-    expect(screen.getByLabelText('Кличка')).toHaveValue('');
+    expect(await screen.findByRole('status')).toHaveTextContent('Анкета питомца «Пушок» добавлена');
+    expect(screen.getByLabelText(/^Кличка/)).toHaveValue('');
   });
 
   it('показывает ошибку, которую вернул сервер', async () => {
@@ -42,8 +42,37 @@ describe('AddPetForm', () => {
     createPet.mockRejectedValue(new Error('Укажите кличку питомца'));
     render(<AddPetForm />);
 
+    await fillForm(user);
     await user.click(screen.getByRole('button', { name: 'Сохранить анкету' }));
 
     expect(await screen.findByRole('alert')).toHaveTextContent('Укажите кличку питомца');
+  });
+  it('объясняет ошибки полей и переводит фокус к первой ошибке без запроса к API', async () => {
+    const user = userEvent.setup();
+    render(<AddPetForm />);
+    await user.click(screen.getByRole('button', { name: 'Сохранить анкету' }));
+    const name = screen.getByLabelText(/^Кличка/);
+    expect(name).toHaveFocus();
+    expect(name).toHaveAttribute('aria-invalid', 'true');
+    expect(name).toHaveAccessibleDescription('Укажите кличку питомца');
+    expect(screen.getByLabelText(/^Возраст/)).toHaveAccessibleDescription('Укажите возраст от 0 до 30 лет');
+    expect(createPet).not.toHaveBeenCalled();
+  });
+
+  it('не принимает возраст вне диапазона и сохраняет допустимый нулевой возраст', async () => {
+    const user = userEvent.setup();
+    createPet.mockResolvedValue({ name: 'Пушок' });
+    render(<AddPetForm />);
+    await fillForm(user);
+    const age = screen.getByLabelText(/^Возраст/);
+    await user.clear(age);
+    await user.type(age, '31');
+    await user.click(screen.getByRole('button', { name: 'Сохранить анкету' }));
+    expect(age).toHaveFocus();
+    expect(createPet).not.toHaveBeenCalled();
+    await user.clear(age);
+    await user.type(age, '0');
+    await user.click(screen.getByRole('button', { name: 'Сохранить анкету' }));
+    expect(createPet).toHaveBeenCalledWith(expect.objectContaining({ age: 0 }));
   });
 });

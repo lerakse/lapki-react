@@ -7,6 +7,8 @@ import Paper from '@mui/material/Paper';
 function BottomNav({ items, value }) {
   return (
     <Paper
+      component="nav"
+      aria-label="Основная навигация"
       square
       elevation={0}
       sx={{
@@ -29,7 +31,8 @@ function BottomNav({ items, value }) {
             icon={item.icon}
             component={Link}
             href={item.href}
-            sx={{ '&.Mui-selected': { color: item.accent === 'ai' ? 'secondary.main' : 'primary.dark' } }}
+            aria-current={value === item.id ? 'page' : undefined}
+            sx={{ '&.Mui-selected': { color: 'primary.dark' } }}
           />
         ))}
       </BottomNavigation>

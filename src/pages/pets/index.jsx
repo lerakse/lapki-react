@@ -6,6 +6,7 @@ import Button from '@mui/material/Button';
 import Card from '@mui/material/Card';
 import Chip from '@mui/material/Chip';
 import List from '@mui/material/List';
+import ListItem from '@mui/material/ListItem';
 import ListItemAvatar from '@mui/material/ListItemAvatar';
 import ListItemButton from '@mui/material/ListItemButton';
 import ListItemText from '@mui/material/ListItemText';
@@ -29,8 +30,8 @@ export default function PetsPage({ pets, builtAt }) {
       <Card>
         <List disablePadding>
           {pets.map((pet, index) => (
+            <ListItem key={pet.id} disablePadding>
             <ListItemButton
-              key={pet.id}
               component={Link}
               href={`/pets/${pet.id}`}
               divider={index < pets.length - 1}
@@ -49,6 +50,7 @@ export default function PetsPage({ pets, builtAt }) {
               {pet.urgent && <Chip label="срочно" size="small" color="warning" sx={{ mx: 1 }} />}
               <ChevronRightIcon color="action" />
             </ListItemButton>
+            </ListItem>
           ))}
         </List>
       </Card>

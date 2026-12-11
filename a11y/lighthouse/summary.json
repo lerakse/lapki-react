@@ -1,0 +1,242 @@
+[
+  {
+    "stage": "before",
+    "mode": "mobile",
+    "route": "/",
+    "score": 0.98,
+    "version": "13.8.0",
+    "fetchTime": "2026-12-11T05:55:30.037Z",
+    "failures": [
+      {
+        "id": "heading-order",
+        "title": "Heading elements are not in a sequentially-descending order",
+        "description": "Properly ordered headings that do not skip levels convey the semantic structure of the page, making it easier to navigate and understand when using assistive technologies. [Learn more about heading order](https://dequeuniversity.com/rules/axe/4.14/heading-order)."
+      }
+    ]
+  },
+  {
+    "stage": "before",
+    "mode": "mobile",
+    "route": "/pets",
+    "score": 0.96,
+    "version": "13.8.0",
+    "fetchTime": "2026-12-11T05:55:33.986Z",
+    "failures": [
+      {
+        "id": "list",
+        "title": "Lists do not contain only `<li>` elements and script supporting elements (`<script>` and `<template>`).",
+        "description": "Screen readers have a specific way of announcing lists. Ensuring proper list structure aids screen reader output. [Learn more about proper list structure](https://dequeuniversity.com/rules/axe/4.14/list)."
+      }
+    ]
+  },
+  {
+    "stage": "before",
+    "mode": "mobile",
+    "route": "/pets/1",
+    "score": 1,
+    "version": "13.8.0",
+    "fetchTime": "2026-12-11T05:55:37.771Z",
+    "failures": []
+  },
+  {
+    "stage": "before",
+    "mode": "mobile",
+    "route": "/pets/new",
+    "score": 1,
+    "version": "13.8.0",
+    "fetchTime": "2026-12-11T05:55:41.552Z",
+    "failures": []
+  },
+  {
+    "stage": "before",
+    "mode": "mobile",
+    "route": "/ai",
+    "score": 1,
+    "version": "13.8.0",
+    "fetchTime": "2026-12-11T05:55:44.291Z",
+    "failures": []
+  },
+  {
+    "stage": "before",
+    "mode": "mobile",
+    "route": "/donate",
+    "score": 1,
+    "version": "13.8.0",
+    "fetchTime": "2026-12-11T05:55:47.078Z",
+    "failures": []
+  },
+  {
+    "stage": "after",
+    "mode": "mobile",
+    "route": "/",
+    "score": 1,
+    "version": "13.8.0",
+    "fetchTime": "2026-12-11T05:56:09.712Z",
+    "failures": []
+  },
+  {
+    "stage": "after",
+    "mode": "mobile",
+    "route": "/pets",
+    "score": 1,
+    "version": "13.8.0",
+    "fetchTime": "2026-12-11T05:56:13.571Z",
+    "failures": []
+  },
+  {
+    "stage": "after",
+    "mode": "mobile",
+    "route": "/pets/1",
+    "score": 1,
+    "version": "13.8.0",
+    "fetchTime": "2026-12-11T05:56:17.359Z",
+    "failures": []
+  },
+  {
+    "stage": "after",
+    "mode": "mobile",
+    "route": "/pets/new",
+    "score": 1,
+    "version": "13.8.0",
+    "fetchTime": "2026-12-11T05:56:21.198Z",
+    "failures": []
+  },
+  {
+    "stage": "after",
+    "mode": "mobile",
+    "route": "/ai",
+    "score": 1,
+    "version": "13.8.0",
+    "fetchTime": "2026-12-11T05:56:23.998Z",
+    "failures": []
+  },
+  {
+    "stage": "after",
+    "mode": "mobile",
+    "route": "/donate",
+    "score": 1,
+    "version": "13.8.0",
+    "fetchTime": "2026-12-11T05:56:26.796Z",
+    "failures": []
+  },
+  {
+    "stage": "before",
+    "mode": "desktop",
+    "route": "/",
+    "score": 0.99,
+    "version": "13.8.0",
+    "fetchTime": "2026-12-11T05:58:06.415Z",
+    "failures": [
+      {
+        "id": "heading-order",
+        "title": "Heading elements are not in a sequentially-descending order",
+        "description": "Properly ordered headings that do not skip levels convey the semantic structure of the page, making it easier to navigate and understand when using assistive technologies. [Learn more about heading order](https://dequeuniversity.com/rules/axe/4.14/heading-order)."
+      }
+    ]
+  },
+  {
+    "stage": "before",
+    "mode": "desktop",
+    "route": "/pets",
+    "score": 0.96,
+    "version": "13.8.0",
+    "fetchTime": "2026-12-11T05:58:10.506Z",
+    "failures": [
+      {
+        "id": "list",
+        "title": "Lists do not contain only `<li>` elements and script supporting elements (`<script>` and `<template>`).",
+        "description": "Screen readers have a specific way of announcing lists. Ensuring proper list structure aids screen reader output. [Learn more about proper list structure](https://dequeuniversity.com/rules/axe/4.14/list)."
+      }
+    ]
+  },
+  {
+    "stage": "before",
+    "mode": "desktop",
+    "route": "/pets/1",
+    "score": 1,
+    "version": "13.8.0",
+    "fetchTime": "2026-12-11T05:58:13.449Z",
+    "failures": []
+  },
+  {
+    "stage": "before",
+    "mode": "desktop",
+    "route": "/pets/new",
+    "score": 1,
+    "version": "13.8.0",
+    "fetchTime": "2026-12-11T05:58:16.281Z",
+    "failures": []
+  },
+  {
+    "stage": "before",
+    "mode": "desktop",
+    "route": "/ai",
+    "score": 1,
+    "version": "13.8.0",
+    "fetchTime": "2026-12-11T05:58:19.085Z",
+    "failures": []
+  },
+  {
+    "stage": "before",
+    "mode": "desktop",
+    "route": "/donate",
+    "score": 1,
+    "version": "13.8.0",
+    "fetchTime": "2026-12-11T05:58:21.880Z",
+    "failures": []
+  },
+  {
+    "stage": "after",
+    "mode": "desktop",
+    "route": "/",
+    "score": 1,
+    "version": "13.8.0",
+    "fetchTime": "2026-12-11T05:58:24.642Z",
+    "failures": []
+  },
+  {
+    "stage": "after",
+    "mode": "desktop",
+    "route": "/pets",
+    "score": 1,
+    "version": "13.8.0",
+    "fetchTime": "2026-12-11T05:58:28.580Z",
+    "failures": []
+  },
+  {
+    "stage": "after",
+    "mode": "desktop",
+    "route": "/pets/1",
+    "score": 1,
+    "version": "13.8.0",
+    "fetchTime": "2026-12-11T05:58:31.386Z",
+    "failures": []
+  },
+  {
+    "stage": "after",
+    "mode": "desktop",
+    "route": "/pets/new",
+    "score": 1,
+    "version": "13.8.0",
+    "fetchTime": "2026-12-11T05:58:34.230Z",
+    "failures": []
+  },
+  {
+    "stage": "after",
+    "mode": "desktop",
+    "route": "/ai",
+    "score": 1,
+    "version": "13.8.0",
+    "fetchTime": "2026-12-11T05:58:37.031Z",
+    "failures": []
+  },
+  {
+    "stage": "after",
+    "mode": "desktop",
+    "route": "/donate",
+    "score": 1,
+    "version": "13.8.0",
+    "fetchTime": "2026-12-11T05:58:39.822Z",
+    "failures": []
+  }
+]

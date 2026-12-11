@@ -1,29 +1,24 @@
 import PropTypes from 'prop-types';
 import Link from 'next/link';
-import Tab from '@mui/material/Tab';
-import Tabs from '@mui/material/Tabs';
+import Button from '@mui/material/Button';
+import Stack from '@mui/material/Stack';
 
 function NavTabs({ items, value }) {
   return (
-    <Tabs
-      value={value}
-      textColor="inherit"
-      indicatorColor="primary"
-      sx={{ display: { xs: 'none', md: 'flex' }, ml: 4 }}
-    >
+    <Stack component="nav" aria-label="Основная навигация" direction="row" sx={{ display: { xs: 'none', md: 'flex' }, ml: 4 }}>
       {items.map((item) => (
-        <Tab
+        <Button
           key={item.id}
-          value={item.id}
-          label={item.label}
-          icon={item.icon}
-          iconPosition="start"
           component={Link}
           href={item.href}
-          sx={{ minHeight: 64 }}
-        />
+          startIcon={item.icon}
+          aria-current={value === item.id ? 'page' : undefined}
+          sx={{ minHeight: 64, color: 'text.primary', borderBottom: 3, borderColor: value === item.id ? 'primary.dark' : 'transparent', borderRadius: 0 }}
+        >
+          {item.label}
+        </Button>
       ))}
-    </Tabs>
+    </Stack>
   );
 }
 
