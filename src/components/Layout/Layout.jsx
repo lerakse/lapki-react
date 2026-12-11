@@ -71,7 +71,7 @@ function Layout({ children }) {
         </Container>
       </AppBar>
 
-      <Container ref={mainRef} id="main-content" tabIndex={-1} component="main" maxWidth="lg" sx={{ pt: { xs: 3, md: 5 }, pb: { xs: 12, md: 6 } }}>
+      <Container ref={mainRef} id="main-content" tabIndex={-1} component="main" maxWidth="lg" sx={{ scrollMarginTop: '80px', pt: { xs: 3, md: 5 }, pb: { xs: 12, md: 6 } }}>
         {children}
       </Container>
 
