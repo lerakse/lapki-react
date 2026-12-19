@@ -13,3 +13,9 @@ export async function createPet(pet) {
 
   return data;
 }
+
+export async function getAnalyticsSummary(signal) {
+  const response = await fetch('/api/analytics/summary', { signal });
+  if (!response.ok) throw new Error('Не удалось загрузить статистику');
+  return response.json();
+}

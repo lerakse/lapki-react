@@ -32,7 +32,12 @@ function BottomNav({ items, value }) {
             component={Link}
             href={item.href}
             aria-current={value === item.id ? 'page' : undefined}
-            sx={{ '&.Mui-selected': { color: 'primary.dark' } }}
+            sx={{
+              minWidth: 0,
+              px: 0.5,
+              '&.Mui-selected': { color: 'primary.dark' },
+              '& .MuiBottomNavigationAction-label, & .MuiBottomNavigationAction-label.Mui-selected': { fontSize: '0.6875rem' },
+            }}
           />
         ))}
       </BottomNavigation>
