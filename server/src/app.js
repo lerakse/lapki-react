@@ -1,9 +1,22 @@
 const express = require('express');
 const cors = require('cors');
+const helmet = require('helmet');
 const petRoutes = require('./routes/petRoutes');
 
 const app = express();
 
+app.set('json escape', true);
+app.use(helmet({
+  contentSecurityPolicy: {
+    directives: {
+      scriptSrc: ["'self'"],
+      scriptSrcAttr: ["'none'"],
+      frameAncestors: ["'none'"],
+      upgradeInsecureRequests: process.env.NODE_ENV === 'production' ? [] : null,
+    },
+  },
+  xFrameOptions: { action: 'deny' },
+}));
 app.use(cors());
 app.use(express.json());
 

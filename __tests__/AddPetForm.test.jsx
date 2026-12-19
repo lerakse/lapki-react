@@ -47,6 +47,19 @@ describe('AddPetForm', () => {
 
     expect(await screen.findByRole('alert')).toHaveTextContent('Укажите кличку питомца');
   });
+
+  it('отображает кличку из ответа как текст', async () => {
+    const user = userEvent.setup();
+    createPet.mockResolvedValue({ name: '<strong>Пушок</strong>' });
+    render(<AddPetForm />);
+
+    await fillForm(user);
+    await user.click(screen.getByRole('button', { name: 'Сохранить анкету' }));
+
+    const status = await screen.findByText('Анкета питомца «<strong>Пушок</strong>» добавлена');
+    expect(status.querySelector('strong')).toBeNull();
+  });
+
   it('объясняет ошибки полей и переводит фокус к первой ошибке без запроса к API', async () => {
     const user = userEvent.setup();
     render(<AddPetForm />);
