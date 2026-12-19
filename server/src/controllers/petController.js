@@ -50,7 +50,7 @@ async function getPetById(req, res) {
 
 async function createPet(req, res) {
   try {
-    const pet = await Pet.create(req.body);
+    const pet = await Pet.create(res.locals.petInput);
     return res.status(201).json(pet);
   } catch (error) {
     return handleError(res, error);
@@ -64,7 +64,7 @@ async function updatePet(req, res) {
       return res.status(400).json({ message: 'Некорректный id питомца' });
     }
 
-    const pet = await Pet.findByIdAndUpdate(id, req.body, {
+    const pet = await Pet.findByIdAndUpdate(id, { $set: res.locals.petInput }, {
       returnDocument: 'after',
       runValidators: true,
     });

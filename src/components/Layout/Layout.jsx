@@ -62,7 +62,7 @@ function Layout({ children }) {
               <Box component="img" src="/logo.svg" alt="Лапки" sx={{ height: 40 }} />
             </Box>
             <Typography variant="h6" component="span" sx={{ fontWeight: 700, display: { xs: 'none', sm: 'block' } }}>
-              ЛР10 Кудрявская
+              ЛР11 Кудрявская
             </Typography>
             <NavTabs items={NAV_ITEMS} value={section} />
             <Box sx={{ flexGrow: 1 }} />
