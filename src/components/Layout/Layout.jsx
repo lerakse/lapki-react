@@ -8,6 +8,7 @@ import Container from '@mui/material/Container';
 import Toolbar from '@mui/material/Toolbar';
 import Typography from '@mui/material/Typography';
 import AutoAwesomeOutlinedIcon from '@mui/icons-material/AutoAwesomeOutlined';
+import BarChartOutlinedIcon from '@mui/icons-material/BarChartOutlined';
 import HomeOutlinedIcon from '@mui/icons-material/HomeOutlined';
 import MonetizationOnOutlinedIcon from '@mui/icons-material/MonetizationOnOutlined';
 import PetsOutlinedIcon from '@mui/icons-material/PetsOutlined';
@@ -20,6 +21,7 @@ const NAV_ITEMS = [
   { id: 'ai', href: '/ai', label: 'ИИ', icon: <AutoAwesomeOutlinedIcon />, accent: 'ai' },
   { id: 'donate', href: '/donate', label: 'Донаты', icon: <MonetizationOnOutlinedIcon /> },
   { id: 'pets', href: '/pets', label: 'Питомцы', icon: <PetsOutlinedIcon /> },
+  { id: 'analytics', href: '/analytics', label: 'Статистика', icon: <BarChartOutlinedIcon /> },
 ];
 
 function getSection(pathname) {
@@ -57,12 +59,12 @@ function Layout({ children }) {
         sx={{ bgcolor: 'background.default', borderBottom: 1, borderColor: 'divider' }}
       >
         <Container maxWidth="lg">
-          <Toolbar disableGutters sx={{ gap: 2 }}>
+          <Toolbar disableGutters sx={{ gap: { xs: 2, md: 1, lg: 2 } }}>
             <Box component={Link} href="/" sx={{ display: 'flex' }} aria-label="Лапки — на главную">
               <Box component="img" src="/logo.svg" alt="Лапки" sx={{ height: 40 }} />
             </Box>
             <Typography variant="h6" component="span" sx={{ fontWeight: 700, display: { xs: 'none', sm: 'block' } }}>
-              ЛР11 Кудрявская
+              ЛР12 Кудрявская
             </Typography>
             <NavTabs items={NAV_ITEMS} value={section} />
             <Box sx={{ flexGrow: 1 }} />

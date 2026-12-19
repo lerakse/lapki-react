@@ -5,7 +5,7 @@ import Stack from '@mui/material/Stack';
 
 function NavTabs({ items, value }) {
   return (
-    <Stack component="nav" aria-label="Основная навигация" direction="row" sx={{ display: { xs: 'none', md: 'flex' }, ml: 4 }}>
+    <Stack component="nav" aria-label="Основная навигация" direction="row" sx={{ display: { xs: 'none', md: 'flex' }, ml: { md: 0, lg: 2 } }}>
       {items.map((item) => (
         <Button
           key={item.id}

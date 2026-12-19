@@ -39,12 +39,12 @@ test('все ссылки настольного меню доступны Tab �
   await page.keyboard.press('Tab');
   await page.keyboard.press('Tab');
   const nav = page.getByRole('navigation', { name: 'Основная навигация' });
-  for (const name of ['Главная', 'ИИ', 'Донаты', 'Питомцы']) {
+  for (const name of ['Главная', 'ИИ', 'Донаты', 'Питомцы', 'Статистика']) {
     await page.keyboard.press('Tab');
     await expect(nav.getByRole('link', { name, exact: true })).toBeFocused();
   }
   await page.keyboard.press('Shift+Tab');
-  await expect(nav.getByRole('link', { name: 'Донаты' })).toBeFocused();
+  await expect(nav.getByRole('link', { name: 'Питомцы' })).toBeFocused();
 });
 
 test('форма заполняется и отправляется только с клавиатуры', async ({ page }) => {
